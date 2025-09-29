@@ -1,0 +1,242 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { MapPin, Mail, Phone, Calendar, Coffee, Laptop, Golf, Building2, ArrowRight, ShieldCheck, Users } from "lucide-react";
+
+// NOTE: This is a single-file React site you can deploy anywhere (Vercel, Netlify, etc.).
+// It uses Tailwind classes for styling. In your framework, ensure Tailwind is enabled.
+// All text is easy to edit in-line. Image src values are placeholders — swap them for your own.
+
+export default function ClubhouseCommonsSite() {
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* Nav */}
+      <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-neutral-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <a href="#top" className="font-semibold text-xl tracking-tight">Clubhouse Commons</a>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#why" className="hover:text-neutral-600">Why</a>
+            <a href="#concept" className="hover:text-neutral-600">Concept</a>
+            <a href="#timeline" className="hover:text-neutral-600">Timeline</a>
+            <a href="#faq" className="hover:text-neutral-600">FAQ</a>
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-3 py-1.5 hover:bg-neutral-100 transition"><Calendar className="h-4 w-4"/>Stay in the Loop</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <img
+            src="https://images.unsplash.com/photo-1517817748496-62cc5402aa27?q=80&w=1600&auto=format&fit=crop"
+            alt="Renovated warehouse background"
+            className="h-full w-full object-cover opacity-20"
+          />
+        </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-4xl md:text-6xl font-extrabold tracking-tight"
+          >
+            Work. Play. Connect.
+          </motion.h1>
+          <p className="mt-5 max-w-2xl text-lg md:text-xl text-neutral-700">
+            A year‑round community hub blending modern coworking, premium indoor golf simulators, and a cozy coffee lounge — planned for downtown Springville, AL.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 bg-black text-white hover:bg-neutral-800 transition shadow-sm">
+              Get Updates <ArrowRight className="h-4 w-4"/>
+            </a>
+            <a href="#concept" className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 border border-neutral-300 hover:bg-white transition">
+              See the Concept
+            </a>
+          </div>
+          <div className="mt-6 flex items-center gap-3 text-sm text-neutral-600">
+            <MapPin className="h-4 w-4"/> Springville, Alabama (NE Birmingham)
+          </div>
+        </div>
+      </section>
+
+      {/* Why Section */}
+      <section id="why" className="py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl font-bold">Why Springville? Why Now?</h2>
+          <p className="mt-4 max-w-3xl text-neutral-700">
+            Springville has <span className="font-semibold">one coworking space</span> and <span className="font-semibold">zero indoor golf simulators</span>. With ~180k people within a 30‑minute drive and indoor golf participation up dramatically since 2019, there’s a clear opportunity for a near‑home destination where work and play meet — rain or shine.
+          </p>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <FeatureCard icon={<Building2 className="h-6 w-6"/>} title="Close to Home" text="NE Birmingham corridor convenience: skip the commute, keep the vibe." />
+            <FeatureCard icon={<Golf className="h-6 w-6"/>} title="Year‑Round Golf" text="Leagues, lessons, and play — regardless of weather." />
+            <FeatureCard icon={<Laptop className="h-6 w-6"/>} title="Flexible Work" text="Day passes & memberships with fast Wi‑Fi and great coffee." />
+            <FeatureCard icon={<ShieldCheck className="h-6 w-6"/>} title="De‑risked Phasing" text="Property‑first approach; activate community, then scale the build‑out." />
+          </div>
+        </div>
+      </section>
+
+      {/* Concept Grid */}
+      <section id="concept" className="py-14 md:py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl font-bold">The Concept</h2>
+          <p className="mt-4 max-w-3xl text-neutral-700">
+            A single campus designed for productivity, play, and connection.
+          </p>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <ConceptCard
+              img="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?q=80&w=1200&auto=format&fit=crop"
+              title="Golf Simulator Bays"
+              text="Three premium bays for practice, lessons, leagues, and events."
+              icon={<Golf className="h-5 w-5"/>}
+            />
+            <ConceptCard
+              img="https://images.unsplash.com/photo-1507209696998-3c532be9b2b6?q=80&w=1200&auto=format&fit=crop"
+              title="Coworking Desks"
+              text="Comfortable, flexible workstations with fast internet and meeting nooks."
+              icon={<Laptop className="h-5 w-5"/>}
+            />
+            <ConceptCard
+              img="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop"
+              title="Coffee Lounge & Community"
+              text="A warm corner for coffee, casual hangs, and small gatherings."
+              icon={<Coffee className="h-5 w-5"/>}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline / Phasing */}
+      <section id="timeline" className="py-14 md:py-20 bg-neutral-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl font-bold">Phased to Reduce Risk</h2>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <PhaseCard
+              status="In Motion"
+              title="Phase 1 – Property & Open Space"
+              points={[
+                "Secure 50% ownership of the warehouse",
+                "Complete minimal prep build‑out (clean, open 3,000 sq ft)",
+                "Host previews & community events"
+              ]}
+            />
+            <PhaseCard
+              status="Next"
+              title="Phase 2 – Build‑Out & Simulators"
+              points={[
+                "Install 3 premium simulator bays",
+                "Furnish coworking + coffee lounge",
+                "Activate event/party space"
+              ]}
+            />
+            <PhaseCard
+              status="Future"
+              title="Phase 3 – Grow & Replicate"
+              points={[
+                "Expand bays & desks as demand grows",
+                "Explore replication across NE Birmingham corridor",
+                "Long‑term: scalable community hub model"
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof / Founder Note */}
+      <section className="py-14 md:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <Users className="mx-auto h-8 w-8 text-neutral-500"/>
+          <h3 className="mt-3 text-xl md:text-2xl font-semibold">Built by a Local Founder</h3>
+          <p className="mt-3 text-neutral-700">
+            Hi, I’m <span className="font-semibold">Ben Borrello</span>. Clubhouse Commons blends my love for community, entrepreneurship, and golf into a single, year‑round destination for Springville. I’m keeping neighbors, partners, and supporters updated as we move forward — rain or shine.
+          </p>
+        </div>
+      </section>
+
+      {/* Contact / Waitlist */}
+      <section id="contact" className="py-14 md:py-20 bg-white">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold">Get Updates</h2>
+              <p className="mt-3 text-neutral-700">Want to hear when we lock the space, open for previews, and launch memberships? Join the list and we’ll keep you posted (no spam, ever).</p>
+              <ul className="mt-6 space-y-2 text-neutral-700">
+                <li className="flex items-center gap-2"><Mail className="h-4 w-4"/> borrelloben@gmail.com</li>
+                <li className="flex items-center gap-2"><Phone className="h-4 w-4"/> 205‑401‑7869</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+              <form action="https://formspree.io/f/your-id" method="POST" className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium">Name</label>
+                  <input name="name" required className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-800" placeholder="Your name"/>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium">Email</label>
+                  <input type="email" name="email" required className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-800" placeholder="you@example.com"/>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium">How would you use the space?</label>
+                  <textarea name="message" rows={3} className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-800" placeholder="Golf leagues, coworking, events…"/>
+                </div>
+                <button type="submit" className="w-full rounded-2xl bg-black text-white py-3 hover:bg-neutral-800">Join the Waitlist</button>
+                <p className="text-xs text-neutral-500">No payment or commitment. You’ll only get occasional updates from Ben.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 border-t border-neutral-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-neutral-600">© {new Date().getFullYear()} Clubhouse Commons. All rights reserved.</p>
+          <div className="flex items-center gap-4 text-sm text-neutral-600">
+            <a href="#" className="hover:text-neutral-800">Privacy</a>
+            <a href="#" className="hover:text-neutral-800">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function FeatureCard({ icon, title, text }) {
+  return (
+    <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+      <div className="flex items-center gap-3">
+        <div className="shrink-0 rounded-xl bg-neutral-100 p-2">{icon}</div>
+        <h3 className="font-semibold">{title}</h3>
+      </div>
+      <p className="mt-3 text-sm text-neutral-700">{text}</p>
+    </div>
+  );
+}
+
+function ConceptCard({ img, title, text, icon }) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img src={img} alt={title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+      </div>
+      <div className="p-5">
+        <div className="flex items-center gap-2">
+          <div className="text-neutral-700">{icon}</div>
+          <h3 className="font-semibold">{title}</h3>
+        </div>
+        <p className="mt-2 text-sm text-neutral-700">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function PhaseCard({ status, title, points }) {
+  return (
+    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="text-xs uppercase tracking-wide text-neutral-500">{status}</div>
+      <h4 className="mt-1 text-lg font-semibold">{title}</h4>
+      <ul className="mt-3 space-y-2 text-sm text-neutral-700 list-disc pl-5">
+        {points.map((p, i) => (<li key={i}>{p}</li>))}
+      </ul>
+    </div>
+  );
+}
